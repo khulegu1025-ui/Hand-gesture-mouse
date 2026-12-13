@@ -91,7 +91,6 @@
     <Content Include="assets\gestures\left_click.png" />
     <Content Include="assets\gestures\move.png" />
     <Content Include="docs\design.md" />
-    <Content Include="docs\implementation-plan.md" />
     <Content Include="pytest.ini" />
     <Content Include="requirements.txt" />
     <Content Include="setup.bat" />

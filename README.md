@@ -127,8 +127,7 @@ data/gestures.csv   your recorded samples (created when you record)
 models/             hand_landmarker.task, gesture_model.joblib, metrics.json, confusion_matrix.png
 assets/gestures/    the gesture pictures (made by tools/make_gesture_icons.py)
 tools/record_test_clip.py  records a 1-minute test video of your hand (saved in test_clips/)
-docs/               design.md, implementation-plan.md, TRAINING_GUIDE.md, gestures.png
-backup_first_attempt/  data and model from the first try (dark room, old pinch gestures); safe to delete
+docs/               design.md, TRAINING_GUIDE.md, gestures.png
 ```
 
 Run the tests with `python -m pytest` (169 tests, no camera needed).
