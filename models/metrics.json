@@ -1,0 +1,113 @@
+{
+  "trained_at": "2026-12-12T15:33:35",
+  "best_model": "SVM",
+  "classes": [
+    "move",
+    "left_click",
+    "right_click",
+    "drag",
+    "scroll",
+    "pause",
+    "neutral"
+  ],
+  "table": [
+    {
+      "name": "MLP",
+      "accuracy": 0.9676846394027679,
+      "f1_macro": 0.9657235474484673,
+      "latency_ms": 0.2319100000022445
+    },
+    {
+      "name": "SVM",
+      "accuracy": 0.9693399868151553,
+      "f1_macro": 0.9677199756784984,
+      "latency_ms": 1.2638475000130711
+    },
+    {
+      "name": "RandomForest",
+      "accuracy": 0.9686971024301052,
+      "f1_macro": 0.9675897402552549,
+      "latency_ms": 5.617544999995516
+    }
+  ],
+  "confusion": [
+    [
+      741,
+      0,
+      1,
+      4,
+      0,
+      0,
+      9
+    ],
+    [
+      0,
+      509,
+      0,
+      0,
+      0,
+      0,
+      18
+    ],
+    [
+      0,
+      0,
+      753,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      754,
+      1,
+      0,
+      4
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      746,
+      0,
+      14
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      698,
+      62
+    ],
+    [
+      14,
+      0,
+      2,
+      8,
+      5,
+      6,
+      561
+    ]
+  ],
+  "report": "              precision    recall  f1-score   support\n\n        move       0.98      0.98      0.98       755\n  left_click       1.00      0.97      0.98       527\n right_click       1.00      1.00      1.00       755\n        drag       0.98      0.99      0.99       760\n      scroll       0.99      0.98      0.99       760\n       pause       0.99      0.92      0.95       760\n     neutral       0.84      0.94      0.89       596\n\n    accuracy                           0.97      4913\n   macro avg       0.97      0.97      0.97      4913\nweighted avg       0.97      0.97      0.97      4913\n",
+  "grouped_split": true,
+  "n_train": 2158,
+  "n_test": 973,
+  "n_splits": 5,
+  "skipped": 7,
+  "sample_counts": {
+    "move": 453,
+    "left_click": 403,
+    "right_click": 453,
+    "drag": 456,
+    "scroll": 456,
+    "pause": 456,
+    "neutral": 461
+  }
+}
