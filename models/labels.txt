@@ -1,0 +1,7 @@
+move
+left_click
+right_click
+drag
+scroll
+pause
+neutral

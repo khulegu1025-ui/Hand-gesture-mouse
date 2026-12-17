@@ -123,14 +123,22 @@ download_model.py   download MediaPipe's hand model (once)
 config.json         settings
 gesture/            camera, tracker, features, classifier, filters, mouse, controller, UI
 tests/              automated tests (python -m pytest)
-data/gestures.csv   your recorded samples (created when you record)
-models/             hand_landmarker.task, gesture_model.joblib, metrics.json, confusion_matrix.png
+data/gestures.csv   your recorded samples (created when you record); data/first_attempt/ holds the first recording
+models/             hand_landmarker.task, gesture_model.joblib, labels.txt, metrics.json, confusion_matrix.png
 assets/gestures/    the gesture pictures (made by tools/make_gesture_icons.py)
 tools/record_test_clip.py  records a 1-minute test video of your hand (saved in test_clips/)
+tools/reproduce_numbers.py  prints the numbers quoted in the report
 docs/               design.md, TRAINING_GUIDE.md, gestures.png
 ```
 
 Run the tests with `python -m pytest` (169 tests, no camera needed).
+
+### Reproducing the numbers in the report
+
+`python tools/reproduce_numbers.py` (about one minute, writes no files) prints the dataset counts, the model comparison,
+the largest confusions and the result of the first recording, from `data/gestures.csv` and `data/first_attempt/`.
+`models/labels.txt` lists the seven gesture labels in the order the model uses. Speed values (FPS, milliseconds)
+depend on the computer and are shown in the preview window of `run_controller.py`.
 
 ## Streamlit and the cloud (course requirement)
 

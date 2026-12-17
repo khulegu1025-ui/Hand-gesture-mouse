@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+.vs/
+.pytest_cache/
+*.part
+test_clips/
+backup_first_attempt/
+backup_before_pinch_check/
+# course deliverables carry names and student IDs: never publish them
+/Final_Report.*
+/Final_Presentation.*
+/Contribution_Log.*
+/Presentation_Speech.*
+~$*
+.claude/
+.playwright-mcp/
+/backup_before_submission_prep/
+/Submission/
