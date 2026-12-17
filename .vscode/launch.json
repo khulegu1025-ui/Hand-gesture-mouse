@@ -1,0 +1,63 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "0. Check camera and light",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/check_camera.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "1. Record gestures (guided)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/collect_data.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "2. Train model",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/train_model.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "3. Run controller - DRY RUN (mouse does not move)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_controller.py",
+      "args": ["--dry-run"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "4. Run controller - LIVE mouse control",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_controller.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "5. Control center (Streamlit)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "streamlit",
+      "args": ["run", "app.py"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Download hand tracking model (once)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/download_model.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}
