@@ -1,8 +1,7 @@
-"""Turn 21 MediaPipe hand landmarks into the 63 numbers the classifier learns from.
+"""Turn 21 MediaPipe hand landmarks into 63 numbers for the classifier.
 
-The features describe the *shape* of the hand only: they do not change when the hand
-moves across the image, comes closer to the camera, or is a left hand (mirrored to look
-like a right hand). This is what lets a small model learn from a few minutes of data.
+The numbers describe only the shape of the hand: they do not change when the hand moves,
+comes closer, or is a left hand (mirrored).
 """
 from __future__ import annotations
 
@@ -17,14 +16,10 @@ INDEX_TIP = 8
 
 
 def extract_features(landmarks: np.ndarray, label: str = "Right") -> np.ndarray:
-    """landmarks: (21, 3) MediaPipe x, y, z.  label: "Left" or "Right" as detected.
-
-    Returns a float vector of length 63 with the wrist at the origin and the wrist to
-    middle-knuckle distance equal to 1. Returns zeros if the hand has no measurable size.
-    """
+    """Returns 63 numbers: wrist at the origin, wrist to middle knuckle = 1. Zeros if the hand has no size."""
     pts = np.asarray(landmarks, dtype=np.float64).reshape(N_LANDMARKS, 3).copy()
     if label == "Left":
-        pts[:, 0] = -pts[:, 0]          # mirror so one model serves both hands
+        pts[:, 0] = -pts[:, 0]  # mirror so one model serves both hands
     pts -= pts[WRIST]
     scale = float(np.linalg.norm(pts[MIDDLE_MCP]))
     if scale < 1e-6:
@@ -33,17 +28,12 @@ def extract_features(landmarks: np.ndarray, label: str = "Right") -> np.ndarray:
 
 
 def pinch_gap(X: np.ndarray) -> np.ndarray:
-    """Distance between thumb tip and index tip of every feature row (wrist to middle knuckle = 1)."""
     pts = np.asarray(X, dtype=np.float64).reshape(-1, N_LANDMARKS, 3)
     return np.linalg.norm(pts[:, THUMB_TIP] - pts[:, INDEX_TIP], axis=1)
 
 
 def augment(X: np.ndarray, copies: int, rng: np.random.Generator) -> np.ndarray:
-    """Make `copies` slightly changed versions of every row (training data only).
-
-    Small in-plane rotation (+-15 degrees), a little uneven stretch (perspective) and
-    landmark noise. The result has len(X) * copies rows, copy by copy.
-    """
+    """Make `copies` slightly changed versions of every row (rotation, stretch, noise). Training data only."""
     X = np.asarray(X, dtype=np.float64)
     pts = X.reshape(len(X), N_LANDMARKS, 3)
     out = []

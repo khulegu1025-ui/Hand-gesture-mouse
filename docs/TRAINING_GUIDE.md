@@ -1,8 +1,7 @@
-# Training guide: teach the model your hand
+# Training guide
 
-You do this once. It takes about **15 minutes**: 2 minutes to set up the light, 3 minutes recording,
-1 minute training, the rest testing. The model learns **your** hand, so it works better for you than a
-generic one.
+You do this once. It takes about 15 minutes: 2 for the light, 3 for recording, 1 for training and the rest for
+testing. The model learns your hand, so it works better for you than a generic one.
 
 ![The 7 gestures](gestures.png)
 
@@ -11,29 +10,29 @@ have to make, in its top right corner.)*
 
 ## Which hand?
 
-Use your **right hand** for the mouse. Your left hand may rest in the picture (on your chin, on the desk):
+Use your right hand for the mouse. Your left hand may rest in the picture (on your chin, on the desk):
 it is ignored. Left-handed? Set `"hand": "Left"` in `config.json`, or choose it in the Settings tab.
 
-## Step 0: set up the light (this decides everything)
+## Step 0: the light
 
-The camera must **see your hand clearly**. A dark room is the number one reason a hand is not found.
+The camera has to see your hand clearly. A dark room is the most common reason a hand is not found.
 
-1. Put a **lamp in front of you**, behind your screen, pointing at you. Not behind you.
+1. Put a lamp in front of you, behind your screen, pointing at you. Not behind you.
    A bright phone flashlight propped up works too. A white full-screen page on your monitor also helps.
-2. Do **not** sit with a window or a ceiling light **behind** you or behind your hand.
+2. Do not sit with a window or a ceiling light behind you or behind your hand.
    The camera then turns you into a dark shadow.
-3. Hold your hand **in front of your face or shoulder**, so the background behind the hand is a **wall**,
+3. Hold your hand in front of your face or shoulder, so the background behind the hand is a wall,
    not your body or your clothes. A hand in front of a dark shirt disappears.
-4. Keep the hand **30 to 60 cm** from the camera, fully inside the picture, **palm toward the camera**.
+4. Keep the hand 30 to 60 cm from the camera, fully inside the picture, palm toward the camera.
 
-Now run **`0_check_camera.bat`**. It watches for 12 seconds while you show your open hand and tells you in
-plain words if the light, the speed or the position is a problem. **Fix what it says, then run it again,
-until it says `Result: GOOD`.** Do not record anything before that.
+Now run `0_check_camera.bat`. It watches for 12 seconds while you show your open hand and tells you in
+plain words if the light, the speed or the position is a problem. Fix what it says, then run it again,
+until it says `Result: GOOD`. Do not record anything before that.
 
 The program also adjusts to the light by itself: it turns the webcam's own brightness up or down depending on
-how bright **your hand** is, and corrects a dark or washed-out picture (it puts the webcam setting back when you
-quit). The window tells you when it is **TOO DARK**, **TOO BRIGHT** or the **LIGHT is BEHIND YOU**. That helps,
-but **a lamp in front of you is still much better than software**.
+how bright your hand is, and corrects a dark or washed-out picture (it puts the webcam setting back when you
+quit). The window tells you when it is TOO DARK, TOO BRIGHT or the LIGHT is BEHIND YOU. That helps,
+but a lamp in front of you is still much better than software.
 
 ## The 7 gestures
 
@@ -49,48 +48,48 @@ All of them are common hand signs. You can find each one as an emoji on your pho
 | 6 | **Pause** | 🖐️ **Open hand** like a high five. All 5 fingers straight and spread, palm to the camera. | The cursor freezes (like lifting a mouse) |
 | 7 | **Neutral** | 👋 **Relax.** Anything that is not one of the 6 signs: half open, resting, waving, changing between signs. | Nothing happens |
 
-**Why these signs:** every one looks very different from the others, so the model does not mix them up.
+Why these signs: every one looks very different from the others, so the model does not mix them up.
 (The first version used two kinds of pinch for the two clicks. They looked almost the same and were confused all the time.)
 
-**While recording:** hold the sign steadily, and **move your hand around slowly** (left, right, up, down,
+While recording: hold the sign steadily, and move your hand around slowly (left, right, up, down,
 closer, farther). The model does not care where your hand is, but it needs to see the same sign from many positions.
 
-**Tips per gesture**
+Tips per gesture
 
-- **Left click:** keep the circle clearly closed and the 3 other fingers clearly straight.
-- **Right click:** show the back of the folded fingers to the camera and keep both up-fingers straight.
-- **Drag:** record a tight fist and a loose fist.
-- **Scroll:** keep the V wide and straight. Move your hand up and down a little while recording.
-- **Pause:** show the palm straight to the camera, then tilted a little.
-- **Neutral is the most important one for avoiding accidents.** Spend real effort on it: relax the hand,
+- Left click: keep the circle clearly closed and the 3 other fingers clearly straight.
+- Right click: show the back of the folded fingers to the camera and keep both up-fingers straight.
+- Drag: record a tight fist and a loose fist.
+- Scroll: keep the V wide and straight. Move your hand up and down a little while recording.
+- Pause: show the palm straight to the camera, then tilted a little.
+- Neutral is the most important one for avoiding accidents. Spend real effort on it: relax the hand,
   half-close it, wiggle the fingers, wave, and move *slowly between* the other signs. Whatever your hand
   does when you are *not* trying to command the mouse belongs here.
 
 ## Step by step
 
 ### 1. Check the camera
-Double-click **`0_check_camera.bat`** until it says `Result: GOOD` (see Step 0).
+Double-click `0_check_camera.bat` until it says `Result: GOOD` (see Step 0).
 
 ### 2. Record
-Double-click **`1_record_gestures.bat`** (or in VS Code: Run and Debug, "1. Record gestures").
+Double-click `1_record_gestures.bat` (or in VS Code: Run and Debug, "1. Record gestures").
 
-For each gesture the window shows its **name, a picture and a text** of what to do, counts down **3 seconds**,
-then records **5 seconds**. Each gesture is recorded in **3 rounds** (4 for neutral), each from a different
+For each gesture the window shows its name, a picture and a text of what to do, counts down 3 seconds,
+then records 5 seconds. Each gesture is recorded in 3 rounds (4 for neutral), each from a different
 hand position: middle, closer and tilted, farther toward an edge.
 
-Keys: **Space** starts recording right away, **S** skips a step, **Q** or **Esc** stops (everything recorded so far is kept).
-A skeleton drawn on your hand means it is being tracked. If it says **NO HAND SEEN**, fix the light or the
-position (Step 0). If the picture says **TOO DARK**, add light.
+Keys: Space starts recording right away, S skips a step, Q or Esc stops (everything recorded so far is kept).
+A skeleton drawn on your hand means it is being tracked. If it says NO HAND SEEN, fix the light or the
+position (Step 0). If the picture says TOO DARK, add light.
 
-You get about **450 samples per gesture**. That is plenty. To redo only some gestures:
+You get about 450 samples per gesture. That is plenty. To redo only some gestures:
 
 ```powershell
 python collect_data.py --only left_click,right_click
 ```
 
 ### 3. Train
-Double-click **`2_train_model.bat`**. It trains three models (neural network, SVM, random forest), tests them
-on recordings they have **never seen** (five different splits, scores averaged), and saves the best fast one.
+Double-click `2_train_model.bat`. It trains three models (neural network, SVM, random forest), tests them
+on recordings they have never seen (five different splits, scores averaged), and saves the best fast one.
 Left-click samples in which your thumb and index finger do not touch are skipped, so start the OK sign before
 the recording starts. You get:
 
@@ -98,29 +97,29 @@ the recording starts. You get:
 - `models/metrics.json`: accuracy, F1, speed per model, per-gesture report
 - `models/confusion_matrix.png`: picture of which gestures get mixed up (good for your report)
 
-Good result: **accuracy above 0.90** on the held-out recordings (0.95 or more is great). If two gestures
+Good result: accuracy above 0.90 on the held-out recordings (0.95 or more is great). If two gestures
 are confused, record just those two again with a clearer, more different hand shape.
 
 ### 4. Test safely
-Double-click **`3_test_dry_run.bat`**. The camera window shows the recognised gesture and how sure the model is,
-and the console prints `[dry run] press left` and so on, but **the real mouse does not move**.
+Double-click `3_test_dry_run.bat`. The camera window shows the recognised gesture and how sure the model is,
+and the console prints `[dry run] press left` and so on, but the real mouse does not move.
 Try every gesture. If one is often wrong, re-record it (Step 2 with `--only`) and train again.
 
 ### 5. Go live
-Double-click **`4_run_hand_mouse.bat`**. Your hand now controls the mouse.
+Double-click `4_run_hand_mouse.bat`. Your hand now controls the mouse.
 
-- **F8** pauses and resumes (works from any window). Pause before you type!
-- **F9** quits.
-- The camera window shows **FPS** (aim for 28 or more) and **latency**.
+- F8 pauses and resumes (works from any window). Pause before you type!
+- F9 quits.
+- The camera window shows FPS (aim for 28 or more) and latency.
 
 How to use it:
 
-1. **Move** (number one): the cursor follows your hand, like a mouse. No room left? Show an **open hand** (pause),
+1. Move (number one): the cursor follows your hand, like a mouse. No room left? Show an open hand (pause),
    move your hand back, and point again. The cursor continues from where it was.
-2. **OK sign** to click. Twice quickly = double click.
-3. **Rock-on** to right click.
-4. **Fist** to pick something up, move, then open your hand to drop it.
-5. **Peace sign**: move your hand up or down; the further, the faster it scrolls.
+2. OK sign to click. Twice quickly = double click.
+3. Rock-on to right click.
+4. Fist to pick something up, move, then open your hand to drop it.
+5. Peace sign: move your hand up or down; the further, the faster it scrolls.
 
 ## If the hand is often not found
 

@@ -1,4 +1,4 @@
-"""Settings stored in config.json (edited by hand or from the Streamlit Settings tab)."""
+"""Settings stored in config.json."""
 from __future__ import annotations
 
 import json
@@ -22,23 +22,22 @@ class Config:
     camera_width: int = 640
     camera_height: int = 480
     camera_fps: int = 60
-    # 0 = automatic. A negative number (try -5) locks the exposure so the camera cannot slow
-    # down in dim light; the picture gets darker, so only use it in a bright room.
+    # 0 = automatic; a negative value (try -5) locks the exposure
     camera_exposure: float = 0.0
-    # Brighten a dark picture in software so the hand can be seen (does not change anything when the room is bright).
+    # brighten a dark picture in software
     auto_brighten: bool = True
-    # How sure MediaPipe must be before it reports a hand. Lower = finds the hand more often, a few false alarms.
+    # MediaPipe detection confidence; lower finds the hand more often but gives more false alarms
     detect_confidence: float = 0.35
-    # The hand may go missing this long (ms) before it counts as gone; hides short tracking dropouts.
+    # ms the hand may go missing before it counts as lost
     hand_lost_grace_ms: float = 180.0
-    # your mouse hand: "Right" or "Left" (the other hand never takes over), or "Any"
+    # your mouse hand: "Right", "Left" or "Any"
     hand: str = "Right"
     # cursor mapping
-    active_area: float = 0.60      # fraction of frame width that moves the cursor across the whole screen
+    active_area: float = 0.60  # fraction of the frame width that spans the screen
     sensitivity: float = 1.0
     smooth_min_cutoff: float = 1.2  # One Euro: lower = steadier when slow
-    smooth_beta: float = 0.02       # One Euro: higher = less lag when fast
-    cursor_tau_ms: float = 15.0     # output smoothing time constant of the 125 Hz cursor thread
+    smooth_beta: float = 0.02  # One Euro: higher = less lag when fast
+    cursor_tau_ms: float = 15.0
     # recognition
     confidence_threshold: float = 0.60
     smoothing_frames: int = 3
@@ -57,7 +56,7 @@ class Config:
 
 
 def load_config(path: Path | str | None = None) -> Config:
-    """Load settings; missing, corrupt or partial files fall back to defaults."""
+    """Missing, corrupt or partial files fall back to defaults."""
     path = Path(path) if path else CONFIG_PATH
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))

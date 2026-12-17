@@ -1,7 +1,6 @@
 """Download MediaPipe's hand landmark model (about 8 MB) into models/.
 
-Run once:  python download_model.py
-Source: Google's official MediaPipe model storage.
+    python download_model.py
 """
 import sys
 import urllib.request

@@ -1,30 +1,25 @@
-"""Decide which of the visible hands controls the mouse.
+"""Decide which visible hand controls the mouse.
 
-With only one hand tracked, the program could latch onto a hand resting at your chin and ignore the
-one you raised. Now it looks at both hands and:
-
-* starts following only your mouse hand (Right by default), so a resting hand never takes over;
-* then follows that hand by its position, so a frame where it is named wrongly does not matter;
-* corrects itself if it turns out to be following the other hand.
+Both hands are tracked. Only the mouse hand (Right by default) is followed, then it is tracked
+by position, and the choice is corrected if it turns out to be the other hand.
 """
 from __future__ import annotations
 
 import numpy as np
 
-# MediaPipe names the hands the other way round on a mirrored (selfie view) picture like ours.
+# MediaPipe names hands the other way round on a mirrored (selfie) picture like ours.
 MEDIAPIPE_NAME = {"Right": "Left", "Left": "Right"}
 
 
 def _size(hand) -> float:
-    """Wrist to middle knuckle, in units of the 4:3 picture."""
     return float(np.linalg.norm((hand.landmarks[9, :2] - hand.landmarks[0, :2]) * (4.0, 3.0)))
 
 
 class HandSelector:
     def __init__(self, hand: str = "Right", max_jump: float = 0.35, lost_ms: float = 400.0,
                  switch_frames: int = 8):
-        self.hand = hand                    # "Right", "Left" or "Any"
-        self.max_jump = max_jump            # a hand farther than this from the last one is another hand
+        self.hand = hand
+        self.max_jump = max_jump
         self.lost_ms = lost_ms
         self.switch_frames = switch_frames
         self._pos: tuple[float, float] | None = None
@@ -45,7 +40,7 @@ class HandSelector:
         chosen, new = None, False
         if near is not None:
             chosen = near
-            if mine and not any(near is h for h in mine):     # your mouse hand is somewhere else
+            if mine and not any(near is h for h in mine):  # your mouse hand: "Right", "Left" or "Any"
                 self._wrong += 1
                 if self._wrong >= self.switch_frames:
                     chosen, new, self._wrong = max(mine, key=_size), True, 0
@@ -53,7 +48,7 @@ class HandSelector:
                 self._wrong = 0
         elif mine:
             chosen = max(mine, key=_size)
-            new = tracking and self.hand == "Any"             # otherwise it is the same hand, moved fast
+            new = tracking and self.hand == "Any"
             self._wrong = 0
 
         if chosen is None:

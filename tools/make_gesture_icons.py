@@ -1,9 +1,6 @@
-"""Render the gesture pictures (assets/gestures/*.png and docs/gestures.png).
+"""Render the gesture pictures (assets/gestures/*.png, docs/gestures.png).
 
-Developer tool, Windows only (uses the Segoe UI Emoji font). The finished PNGs are saved in the
-project, so you only need to run this if you want to change the pictures:
-
-    python tools/make_gesture_icons.py
+Windows only (Segoe UI Emoji font). The PNGs are already in the project.
 """
 from __future__ import annotations
 
@@ -44,7 +41,6 @@ def main() -> None:
         icons[g].save(out_dir / f"{g}.png")
         print("saved", out_dir / f"{g}.png")
 
-    # one cheat sheet picture with all seven gestures
     card_w, card_h, cols = 360, 500, 4
     rows = (len(GESTURES) + cols - 1) // cols
     sheet = Image.new("RGB", (cols * card_w, rows * card_h + 70), (250, 250, 252))

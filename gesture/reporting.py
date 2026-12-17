@@ -1,4 +1,4 @@
-"""Save training results (metrics.json and a confusion-matrix picture) for the report."""
+"""Save training results (metrics.json and a confusion matrix picture)."""
 from __future__ import annotations
 
 import json
@@ -9,7 +9,6 @@ import numpy as np
 
 
 def confusion_figure(confusion: np.ndarray, classes: list[str]):
-    """A matplotlib Figure of the confusion matrix (rows = real gesture, columns = predicted)."""
     from matplotlib.figure import Figure
 
     fig = Figure(figsize=(6.4, 5.4), dpi=120)

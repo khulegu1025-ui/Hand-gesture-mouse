@@ -1,10 +1,9 @@
-"""Hand Gesture Mouse: Streamlit control center.
+"""Streamlit control center.
 
     python -m streamlit run app.py
 
-Guide, recorded data, training and results, settings, a try-a-photo demo, and buttons that
-start the real-time apps. The real-time mouse control itself (run_controller.py) needs your
-own webcam and mouse, so it always runs on your computer, not in the cloud.
+The real-time mouse control (run_controller.py) needs your own webcam and mouse, so it runs
+on your computer, not in the cloud.
 """
 from __future__ import annotations
 
@@ -91,7 +90,6 @@ def render_metrics(m: dict) -> None:
                    "The accuracy may look better than it really is.")
 
 
-# ------------------------------------------------------------------------------------
 st.title("Hand Gesture Mouse")
 st.caption("Control the Windows cursor with your hand. A webcam finds 21 points on your hand, a model "
            "you trained on your own gestures recognises the pose, and the pose becomes a mouse action.")
@@ -109,7 +107,7 @@ with st.sidebar:
 tab_guide, tab_data, tab_train, tab_settings, tab_try, tab_run = st.tabs(
     ["1 Gestures", "2 Data", "3 Train", "4 Settings", "5 Try a photo", "6 Run"])
 
-# ---- 1. guide ----------------------------------------------------------------------
+# guide
 with tab_guide:
     st.subheader("Seven gestures replace the whole mouse")
     st.caption("Each one is a common hand sign (you can find all of them as emoji on a phone keyboard). "
@@ -125,7 +123,7 @@ with tab_guide:
     st.subheader("How it works")
     st.graphviz_chart(PIPELINE, use_container_width=True)
 
-# ---- 2. data -----------------------------------------------------------------------
+# data
 with tab_data:
     st.subheader("Recorded samples")
     frame = pd.DataFrame({"samples": [counts.get(g, 0) for g in GESTURES]}, index=GESTURES)
@@ -148,7 +146,7 @@ with tab_data:
             delete_gesture(gc.DATASET_PATH, victim)
             st.rerun()
 
-# ---- 3. train ----------------------------------------------------------------------
+# train
 with tab_train:
     st.subheader("Train and compare models")
     X, y, groups = load_dataset(gc.DATASET_PATH)
@@ -178,7 +176,7 @@ with tab_train:
         st.caption(f"Latest training: {metrics.get('trained_at', '')}")
         render_metrics(metrics)
 
-# ---- 4. settings -------------------------------------------------------------------
+# settings
 with tab_settings:
     st.subheader("Settings (saved to config.json)")
     cfg = load_config()
@@ -236,7 +234,7 @@ with tab_settings:
         save_config(Config())
         st.rerun()
 
-# ---- 5. try a photo ----------------------------------------------------------------
+# try a photo
 with tab_try:
     st.subheader("Try the model on a photo")
     if not model_ready:
@@ -275,7 +273,7 @@ with tab_try:
                     right.write(f"Mouse action: **{GESTURE_INFO.get(label, {}).get('mouse', '-')}**")
                     right.bar_chart(pd.DataFrame({"probability": proba}, index=classifier.classes))
 
-# ---- 6. run ------------------------------------------------------------------------
+# run
 with tab_run:
     st.subheader("Run the real-time controller")
     st.markdown("1. Put the camera where it sees your hand and face the light.  \n"

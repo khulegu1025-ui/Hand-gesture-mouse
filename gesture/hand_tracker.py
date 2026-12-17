@@ -1,4 +1,4 @@
-"""MediaPipe hand landmark detection (Tasks API, VIDEO mode = tracks between frames, fast)."""
+"""MediaPipe hand landmark detection (Tasks API, VIDEO mode)."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -12,15 +12,15 @@ from mediapipe.tasks.python import vision
 
 from .selector import MEDIAPIPE_NAME, HandSelector
 
-ANCHOR_LANDMARKS = (5, 9)       # index and middle knuckles: they barely move when fingers bend
+ANCHOR_LANDMARKS = (5, 9)  # index and middle knuckles barely move when fingers bend
 
 
 @dataclass
 class HandResult:
-    landmarks: np.ndarray       # (21, 3) x, y in 0..1 of the (mirrored) image, z relative depth
-    label: str                  # MediaPipe's name, "Left" or "Right" (features are built with this one)
+    landmarks: np.ndarray
+    label: str
     score: float
-    new_hand: bool = False      # True on the frame the tracker moves over to a different hand
+    new_hand: bool = False
 
     @property
     def anchor(self) -> tuple[float, float]:
@@ -29,15 +29,13 @@ class HandResult:
 
     @property
     def user_hand(self) -> str:
-        """Which of YOUR hands this is, on our mirrored picture."""
         return MEDIAPIPE_NAME.get(self.label, self.label)
 
 
 class HandTracker:
     def __init__(self, model_path: Path | str, hand: str = "Any", num_hands: int = 2,
                  image_mode: bool = False, min_confidence: float = 0.35):
-        """hand = your mouse hand ("Right", "Left" or "Any").
-        image_mode=True is for unrelated single photos (Streamlit); False is for live video."""
+        """hand = your mouse hand ("Right", "Left" or "Any"). image_mode=True is for single photos (Streamlit)."""
         model_path = Path(model_path)
         if not model_path.exists():
             raise FileNotFoundError(
@@ -55,10 +53,9 @@ class HandTracker:
         self._image_mode = image_mode
         self._last_ts = -1
         self._selector = HandSelector(hand)
-        self.ignored: str | None = None      # your other hand, when it is the only one in view
+        self.ignored: str | None = None
 
     def process(self, frame_bgr: np.ndarray, ts_ms: int) -> HandResult | None:
-        """Find the hand to use in this frame, or None. ts_ms must keep increasing."""
         rgb = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
         image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
         if self._image_mode:
@@ -73,7 +70,7 @@ class HandTracker:
             for points, handed in zip(result.hand_landmarks, result.handedness)
         ]
         if self._image_mode:
-            self._selector = HandSelector(self.hand)          # unrelated photos: nothing to follow
+            self._selector = HandSelector(self.hand)
         chosen = self._selector.choose(ts_ms, hands)
         self.ignored = hands[0].user_hand if chosen is None and hands else None
         return chosen

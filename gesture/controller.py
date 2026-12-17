@@ -1,17 +1,8 @@
-"""Turns a stream of (gesture label, hand position) into mouse actions.
+"""Turns (gesture label, hand position) into mouse actions. See docs/design.md.
 
-Behaviour (see docs/design.md):
-  move         cursor follows the hand, mouse-style: relative to where the hand was when the
-               gesture started, so lifting the "mouse" (pause) and putting it down never jumps.
-  left_click   one click when the pinch starts (not repeated while held); two pinches in
-               a row become a double click. The click lands where the cursor was ~120 ms
-               *before* the pinch was recognised, because the hand drifts while pinching.
-  right_click  same, with the right button.
-  drag         left button held while the fist is held; a short flicker of another label
-               does not drop it.
-  scroll       hand above where the gesture started scrolls up, below scrolls down; the
-               further you go, the faster.
-  pause, neutral, no hand: nothing happens.
+move is relative to where the hand was when the gesture started, so lifting the hand never
+makes the cursor jump. A click lands where the cursor was about 120 ms before the pinch was
+recognised, because the hand drifts while pinching.
 """
 from __future__ import annotations
 
@@ -21,10 +12,10 @@ from .config import Config
 from .filters import OneEuro2D
 from .gestures import GESTURES
 
-SCROLL_GAIN = 15000.0        # wheel units per second per unit of hand offset beyond the dead zone
-SCROLL_EMIT_MIN = 30         # send wheel events in steps of at least a quarter notch (120 = 1 notch)
+SCROLL_GAIN = 15000.0  # wheel units per second per unit of offset
+SCROLL_EMIT_MIN = 30  # smallest wheel step sent (120 = one notch)
 HISTORY_SECONDS = 1.0
-LOOKBACK_MAX_AGE = 0.25      # ignore history older than this when picking the click position
+LOOKBACK_MAX_AGE = 0.25
 
 
 class GestureController:
@@ -48,7 +39,6 @@ class GestureController:
         self._scroll_acc = 0.0
         self._last_t: float | None = None
 
-    # ---- public -------------------------------------------------------------------
     @property
     def enabled(self) -> bool:
         return self._enabled
@@ -66,12 +56,11 @@ class GestureController:
         self._held.clear()
 
     def new_hand(self) -> None:
-        """The tracker moved to a different hand: let go of buttons and take a fresh reference point."""
         self.release_all()
         self._state = "none"
 
     def update(self, t: float, label: str | None, anchor: tuple[float, float] | None) -> dict:
-        """One camera frame. label: smoothed gesture or None (no hand); anchor: (x, y) in 0..1."""
+        """One camera frame. label: smoothed gesture or None; anchor: (x, y) in 0..1."""
         if not self._enabled:
             return self._info()
         dt = 0.0 if self._last_t is None else min(max(t - self._last_t, 0.0), 0.1)
@@ -100,7 +89,6 @@ class GestureController:
                 self._scroll(dt, anchor)
         return self._info()
 
-    # ---- state changes ------------------------------------------------------------
     def _drag_hysteresis(self, eff: str, t: float) -> str:
         if eff == "drag":
             self._drag_off = 0
@@ -138,9 +126,7 @@ class GestureController:
         self._filter.reset()
         self._drag_off = 0
 
-    # ---- actions ------------------------------------------------------------------
     def _to_units(self, anchor) -> tuple[float, float]:
-        """Hand position in units of frame width, so a move of N pixels counts the same either way."""
         return anchor[0], anchor[1] / self.aspect
 
     def _follow(self, t: float, anchor) -> None:
@@ -178,7 +164,7 @@ class GestureController:
         self.mouse.release(button)
 
     def _scroll(self, dt: float, anchor) -> None:
-        dy = self._scroll_y0 - anchor[1]                  # hand up = image y smaller = positive
+        dy = self._scroll_y0 - anchor[1]  # hand up = image y smaller = positive
         magnitude = abs(dy) - self.cfg.scroll_deadzone
         if magnitude <= 0 or dt <= 0:
             return

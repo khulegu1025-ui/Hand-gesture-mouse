@@ -1,11 +1,9 @@
-"""Reproduce the numbers quoted in the report from the recorded samples.
+"""Reproduce the numbers quoted in the report.
 
     python tools/reproduce_numbers.py
 
-Takes about a minute. It only reads data/gestures.csv and the first recording in
-data/first_attempt/ (if present); it writes no files and does not touch models/.
-Speed figures (frames per second, milliseconds) depend on your computer and are shown by the
-preview window of run_controller.py, so they are not computed here.
+Takes about a minute. Reads data/gestures.csv and data/first_attempt/ (if present), writes
+nothing. Speed figures depend on your computer and are not computed here.
 """
 from __future__ import annotations
 
@@ -61,7 +59,7 @@ def main() -> int:
     click = y1 == "left_click"
     far = int((pinch_gap(X1[click]) > clf.MAX_CLICK_PINCH_GAP).sum())
     print(f"  left_click samples in which thumb and index finger did not touch: {far} of {int(click.sum())}")
-    keep, clf.MAX_CLICK_PINCH_GAP = clf.MAX_CLICK_PINCH_GAP, 1e9   # that filter did not exist yet
+    keep, clf.MAX_CLICK_PINCH_GAP = clf.MAX_CLICK_PINCH_GAP, 1e9  # that filter did not exist yet
     try:
         first = clf.train_and_compare(X1, y1, g1, seed=42)
     finally:

@@ -1,9 +1,6 @@
-"""Check your camera and lighting before recording or using the mouse (about 12 seconds).
+"""Check the camera and lighting before recording (about 12 seconds).
 
     python check_camera.py
-
-Show your open hand to the camera and move it around slowly. The window shows what the program
-sees (after brightening). At the end you get advice in plain words.
 """
 from __future__ import annotations
 

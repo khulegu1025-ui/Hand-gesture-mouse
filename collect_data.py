@@ -1,12 +1,11 @@
 """Record your own hand gestures to train the model.
 
-    python collect_data.py                      # guided: follow the prompts (about 3 minutes)
-    python collect_data.py --manual             # keys 1-7 pick a gesture, R starts/stops recording
-    python collect_data.py --only scroll,drag   # delete and re-record just these gestures
-    python collect_data.py --reset              # throw everything away and start again
+    python collect_data.py                      # guided
+    python collect_data.py --manual             # keys 1-7 pick a gesture, R starts/stops
+    python collect_data.py --only scroll,drag   # re-record just these gestures
+    python collect_data.py --reset              # start again from nothing
 
-During recording hold the gesture and move your hand around a little. Press S to skip a
-step, Q or Esc to stop (what you recorded so far is kept).
+S skips a step, Q or Esc stops (what was recorded is kept).
 """
 from __future__ import annotations
 
@@ -49,7 +48,6 @@ class Step:
 
 
 def build_schedule(gestures: list[str], rounds: int = 3, neutral_rounds: int = 4) -> list[Step]:
-    """Every gesture is recorded in several rounds, each from a different hand position."""
     steps = []
     for g in gestures:
         n = neutral_rounds if g == "neutral" else rounds
@@ -63,7 +61,6 @@ def _new_group(offset: int = 0) -> int:
 
 
 def draw_example(frame: np.ndarray, gesture: str, top: int, color) -> None:
-    """Picture of the gesture to copy, in the top right corner under the text panel."""
     size = 130
     x, y = frame.shape[1] - size - 14, top + 8
     cv2.rectangle(frame, (x - 6, y - 6), (x + size + 6, y + size + 6), (40, 40, 40), -1)

@@ -1,8 +1,7 @@
-"""Train, compare, save and run the gesture classifier (supervised learning).
+"""Train, compare, save and run the gesture classifier.
 
-Three models are trained on the same data and compared on held-out recordings:
-a small neural network (MLP), an RBF support vector machine and a random forest.
-The best one that is also fast enough for real time (<= 3 ms per prediction) is kept.
+An MLP, an RBF SVM and a random forest are compared on held-out recordings; the best one that
+predicts in 3 ms or less is kept.
 """
 from __future__ import annotations
 
@@ -27,9 +26,9 @@ from .features import FEATURE_DIM, augment, pinch_gap
 from .gestures import GESTURES
 
 MIN_PER_CLASS = 10
-# A left click is the OK sign, so thumb and index tips touch (typical gap 0.17). A "left_click"
-# sample with them further apart than this was recorded before the sign was formed; learning it
-# would teach the model that an open hand can click.
+# left_click is the OK sign, so thumb and index tips touch (gap about 0.17).
+# A sample with them further apart was recorded before the sign was formed
+# and would teach the model that an open hand can click.
 MAX_CLICK_PINCH_GAP = 0.6
 MAX_LATENCY_MS = 3.0
 TEST_FRACTION = 0.25
@@ -39,16 +38,16 @@ N_SPLITS = 5
 @dataclass
 class TrainResult:
     best_name: str
-    pipeline: object                 # fitted on all data
-    classes: list[str]               # display order (GESTURES order first)
-    table: list[dict]                # one row per model: name, accuracy, f1_macro (means), latency_ms
-    confusion: np.ndarray            # of the best model, added up over every split's held-out recordings
+    pipeline: object
+    classes: list[str]
+    table: list[dict]
+    confusion: np.ndarray
     report: str
     grouped_split: bool
-    n_train: int                     # sizes of one split
+    n_train: int
     n_test: int
     n_splits: int = 1
-    skipped: int = 0                 # left_click samples left out because the fingers did not touch
+    skipped: int = 0
 
 
 def _candidates(seed: int) -> dict[str, object]:
@@ -81,7 +80,7 @@ def _validate(y: np.ndarray) -> list[str]:
 def _grouped_split(y, groups, rng):
     """Hold out about a quarter of each gesture's recordings; None if not possible."""
     test = np.zeros(len(y), dtype=bool)
-    for name in sorted(set(y.tolist())):      # sorted: a set's order changes on every Python start
+    for name in sorted(set(y.tolist())):  # sorted: a set's order changes on every Python start
         gs = np.unique(groups[y == name])
         if len(gs) < 2:
             return None
@@ -93,7 +92,7 @@ def _grouped_split(y, groups, rng):
 
 def _latency_ms(model, x_row: np.ndarray, repeats: int = 40) -> float:
     one = x_row.reshape(1, -1)
-    model.predict_proba(one)                       # warm up
+    model.predict_proba(one)
     start = time.perf_counter()
     for _ in range(repeats):
         model.predict_proba(one)
@@ -209,8 +208,8 @@ class GestureClassifier:
             raise FileNotFoundError(
                 f"No trained model at {path}. Record gestures with collect_data.py, "
                 "then train with train_model.py (or the Train tab in the Streamlit app).")
-        # joblib uses pickle: only ever load a model file that train_model.py made on this
-        # computer. Never load a model file you received from someone you do not trust.
+        # joblib uses pickle: only load a model file that train_model.py made on this
+        # computer, never one from someone you do not trust.
         blob = joblib.load(path)
         if blob.get("feature_dim") != FEATURE_DIM:
             raise ValueError("This model was trained with a different feature set; train it again.")

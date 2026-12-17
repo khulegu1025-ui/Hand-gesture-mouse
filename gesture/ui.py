@@ -1,4 +1,4 @@
-"""Drawing on the preview window: hand skeleton, recognised gesture, FPS and latency."""
+"""Drawing on the preview window."""
 from __future__ import annotations
 
 from functools import lru_cache
@@ -28,7 +28,6 @@ def _text(img, text, org, scale=0.55, color=(255, 255, 255), thick=1):
 
 @lru_cache(maxsize=64)
 def load_icon(gesture: str, size: int) -> np.ndarray:
-    """The picture of a gesture as a size x size BGRA array (transparent background)."""
     img = cv2.imread(str(ICON_DIR / f"{gesture}.png"), cv2.IMREAD_UNCHANGED)
     if img is None:
         raise FileNotFoundError(f"Missing gesture picture {ICON_DIR / (gesture + '.png')}")
@@ -36,7 +35,6 @@ def load_icon(gesture: str, size: int) -> np.ndarray:
 
 
 def blit_icon(frame: np.ndarray, icon: np.ndarray, x: int, y: int) -> None:
-    """Paste a BGRA picture onto a BGR frame at (x, y); parts outside the frame are cut off."""
     h, w = icon.shape[:2]
     fx0, fy0 = max(x, 0), max(y, 0)
     fx1, fy1 = min(x + w, frame.shape[1]), min(y + h, frame.shape[0])
@@ -49,7 +47,6 @@ def blit_icon(frame: np.ndarray, icon: np.ndarray, x: int, y: int) -> None:
 
 
 def draw_panel(frame: np.ndarray, lines: list[tuple[str, float, tuple]], alpha: float = 0.62) -> int:
-    """Dark translucent box at the top with lines of (text, scale, BGR colour). Returns its height."""
     heights = [int(36 * scale) + 4 for _, scale, _ in lines]
     total = sum(heights) + 12
     w = frame.shape[1]

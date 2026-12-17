@@ -1,12 +1,10 @@
 """Windows mouse output.
 
-`Mouse` talks to Windows directly through ctypes (SendInput / SetCursorPos). PyAutoGUI is not
-used because it inserts a built-in 0.1 s pause after every call, which would cap the cursor
-at ~10 updates per second.
+`Mouse` calls SendInput / SetCursorPos through ctypes. PyAutoGUI adds a 0.1 s pause after
+every call, which would cap the cursor at about 10 updates per second.
 
-`CursorDriver` runs a small thread at 125 Hz that glides the real cursor toward the latest
-target. The camera only delivers ~30 positions per second; without this stage the cursor
-would visibly step between them.
+`CursorDriver` is a 125 Hz thread that glides the cursor toward the latest target, because
+the camera only gives about 30 positions per second.
 """
 from __future__ import annotations
 
@@ -18,7 +16,7 @@ import time
 ULONG_PTR = ctypes.c_size_t
 
 MOUSEEVENTF_WHEEL = 0x0800
-BUTTON_FLAGS = {          # (down, up)
+BUTTON_FLAGS = {  # (down, up)
     "left": (0x0002, 0x0004),
     "right": (0x0008, 0x0010),
     "middle": (0x0020, 0x0040),
@@ -55,7 +53,7 @@ class _POINT(ctypes.Structure):
 
 def make_mouse_input(flags: int, data: int = 0) -> INPUT:
     inp = INPUT()
-    inp.type = 0                       # INPUT_MOUSE
+    inp.type = 0  # INPUT_MOUSE
     inp.mi.dwFlags = flags
     inp.mi.mouseData = data & 0xFFFFFFFF
     return inp
@@ -75,7 +73,7 @@ class Mouse:
 
     def _make_dpi_aware(self) -> None:
         try:
-            self._u.SetProcessDpiAwarenessContext(ctypes.c_void_p(-4))   # per-monitor v2
+            self._u.SetProcessDpiAwarenessContext(ctypes.c_void_p(-4))  # per-monitor v2
         except (AttributeError, OSError):
             try:
                 self._u.SetProcessDPIAware()
@@ -104,11 +102,10 @@ class Mouse:
         self._send(BUTTON_FLAGS[button][1])
 
     def wheel(self, delta: int) -> None:
-        """delta in wheel units; 120 = one notch; positive scrolls up."""
+        """120 = one notch; positive scrolls up."""
         self._send(MOUSEEVENTF_WHEEL, int(delta))
 
     def key_down(self, vk: int) -> bool:
-        """True while a key is held, even when another window has focus (used for F8/F9)."""
         return bool(self._u.GetAsyncKeyState(vk) & 0x8000)
 
 
@@ -161,7 +158,6 @@ class CursorDriver:
                 self._target = (x, y)
 
     def jump_to(self, x: float, y: float) -> None:
-        """Put the cursor exactly here right now (used right before a click)."""
         with self._lock:
             self._pos = self._target = (float(x), float(y))
             ix, iy = _round(x), _round(y)

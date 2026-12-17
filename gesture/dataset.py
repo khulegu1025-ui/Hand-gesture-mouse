@@ -1,8 +1,7 @@
-"""Training samples stored as a plain CSV: gesture, group, f0 ... f62.
+"""Training samples stored as a CSV: gesture, group, f0 ... f62.
 
-`group` identifies one continuous recording burst. Training keeps whole groups together
-when it splits train and test, so the reported accuracy is not inflated by near-identical
-neighbouring video frames.
+`group` is one continuous recording burst. Whole groups stay together when train and test are
+split, so near-identical neighbouring frames do not inflate the accuracy.
 """
 from __future__ import annotations
 
@@ -33,7 +32,7 @@ def append_samples(path: Path | str, gesture: str, group: int, feats: np.ndarray
 
 
 def load_dataset(path: Path | str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Return (X (n, 63), y (n,) of gesture names, groups (n,) of ints)."""
+    """Return (X, y, groups)."""
     path = Path(path)
     if not path.exists():
         return np.zeros((0, FEATURE_DIM)), np.array([], dtype=str), np.array([], dtype=int)
@@ -58,7 +57,6 @@ def count_by_gesture(path: Path | str) -> dict[str, int]:
 
 
 def delete_gesture(path: Path | str, gesture: str) -> None:
-    """Remove every sample of one gesture (used to re-record it)."""
     X, y, g = load_dataset(path)
     keep = y != gesture
     path = Path(path)

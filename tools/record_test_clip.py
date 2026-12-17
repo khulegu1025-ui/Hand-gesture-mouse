@@ -1,9 +1,8 @@
-"""Record a short test video of your hand in hard places, to compare hand-finding methods.
+"""Record a short test video of your hand in hard places.
 
     python tools/record_test_clip.py
 
-About one minute. The pictures are saved only on this computer, in test_clips/ (they show you,
-so delete the folder when you no longer need it).
+The frames are saved only in test_clips/ and show you, so delete the folder afterwards.
 """
 from __future__ import annotations
 
@@ -44,7 +43,7 @@ def main() -> int:
     except CameraError as exc:
         print(f"\nCannot start: {exc}")
         return 1
-    cam.enhancer.enabled = False            # keep the pictures raw (the webcam brightness lift still works)
+    cam.enhancer.enabled = False
     preview = AutoBrightness()
     out = ROOT / "test_clips" / time.strftime("%Y%m%d-%H%M%S")
     out.mkdir(parents=True, exist_ok=True)

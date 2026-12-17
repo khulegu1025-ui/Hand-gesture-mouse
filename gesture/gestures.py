@@ -1,12 +1,8 @@
-"""The seven gestures the model learns, in plain words.
-
-Each one is a well-known hand sign, so you can find it on any phone keyboard (the emoji below)
-and copy it. The pictures are in assets/gestures/ and docs/gestures.png.
-"""
+"""The seven gestures the model learns. Pictures are in assets/gestures/."""
 
 GESTURES = ["move", "left_click", "right_click", "drag", "scroll", "pause", "neutral"]
 
-# keyboard shortcut used by collect_data.py in manual mode (key 1..7)
+# key used by collect_data.py in manual mode
 GESTURE_KEYS = {str(i + 1): g for i, g in enumerate(GESTURES)}
 
 GESTURE_INFO = {

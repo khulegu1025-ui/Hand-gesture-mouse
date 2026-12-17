@@ -1,9 +1,9 @@
 """Real-time hand gesture mouse.
 
-    python run_controller.py                 # control the real mouse
-    python run_controller.py --dry-run       # show what would happen, mouse does not move
+    python run_controller.py             # control the real mouse
+    python run_controller.py --dry-run   # print actions, the mouse does not move
 
-Hotkeys (work even when another window has focus):  F8 pause/resume   F9 quit
+Hotkeys: F8 pause/resume, F9 quit.
 """
 from __future__ import annotations
 
@@ -28,8 +28,6 @@ WINDOW = "Hand Gesture Mouse"
 
 
 class DryRunMouse(Mouse):
-    """Same as Mouse but nothing moves or clicks; actions are printed instead."""
-
     def __init__(self):
         super().__init__()
         self._pos = tuple(v // 2 for v in self.screen_size())
@@ -123,7 +121,7 @@ def main(argv=None) -> int:
             last_id, frame, t_cap = item
 
             result = tracker.process(frame, int(t_cap * 1000))
-            cam.hand_seen(None if result is None else result.landmarks)    # set the light for the hand
+            cam.hand_seen(None if result is None else result.landmarks)
             proba, anchor = None, None
             if result is not None and result.new_hand:
                 controller.new_hand()

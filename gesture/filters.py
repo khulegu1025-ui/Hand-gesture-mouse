@@ -1,8 +1,4 @@
-"""One Euro filter (Casiez et al., CHI 2012): steady when the hand is slow, quick when it is fast.
-
-A plain moving average makes the cursor wobbly at rest *or* laggy in motion. The One Euro
-filter raises its cutoff frequency in proportion to the hand's speed, so you get both.
-"""
+"""One Euro filter (Casiez et al., CHI 2012): steady when the hand is slow, quick when it is fast."""
 from __future__ import annotations
 
 import math

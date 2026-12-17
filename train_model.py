@@ -2,11 +2,7 @@
 
     python train_model.py
 
-Compares an MLP neural network, an SVM and a random forest on recordings the models have
-never seen, keeps the best fast one, and saves:
-    models/gesture_model.joblib   the model used by run_controller.py
-    models/metrics.json           accuracy table, confusion matrix, per-gesture report
-    models/confusion_matrix.png   picture for your report
+Saves models/gesture_model.joblib, models/metrics.json and models/confusion_matrix.png.
 """
 from __future__ import annotations
 

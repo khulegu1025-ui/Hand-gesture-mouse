@@ -1,22 +1,17 @@
-"""Plain-language advice about light, speed and hand position."""
+"""Advice about light, speed and hand position."""
 from __future__ import annotations
 
 from .light import GLARE_WHITE
 
-DARK = 45            # camera's own picture level below this = too dark for tracking
+DARK = 45  # picture level below this is too dark
 A_BIT_DARK = 75
 LOW_FPS = 24.0
 HAND_RATE_OK = 0.85
-SHADOW_PALM = 60     # palm darker than this, with bright areas in view = light behind you
+SHADOW_PALM = 60  # palm darker than this, bright background = backlit
 BRIGHT_AREA = 0.05
 
 
 def lighting_hint(brightness: float, white: float = 0.0, palm: float | None = None) -> str | None:
-    """One short line for the camera window, or None when the light is fine.
-
-    brightness: how bright the room looks; white: share of pure white in the picture; palm: how bright
-    your palm is, when a hand is seen.
-    """
     if white > GLARE_WHITE:
         return "TOO BRIGHT: turn away from the light"
     if brightness < DARK:
@@ -29,7 +24,6 @@ def lighting_hint(brightness: float, white: float = 0.0, palm: float | None = No
 
 
 def wrong_hand_hint(ignored: str | None, mouse_hand: str) -> str | None:
-    """Explain why a visible hand does nothing: it is not the mouse hand."""
     if ignored is None or mouse_hand not in ("Right", "Left") or ignored == mouse_hand:
         return None
     return f"{ignored.upper()} hand ignored - your mouse hand is the {mouse_hand.upper()}"
@@ -37,7 +31,7 @@ def wrong_hand_hint(ignored: str | None, mouse_hand: str) -> str | None:
 
 def camera_verdict(brightness: float, fps: float, hand_rate: float,
                    white: float = 0.0) -> tuple[str, list[str]]:
-    """Returns (status, tips). status is GOOD, TOO BRIGHT, TOO DARK, LOW FPS or HAND LOST OFTEN."""
+    """Returns (status, tips)."""
     tips: list[str] = []
     status = "GOOD"
     if white > GLARE_WHITE:
