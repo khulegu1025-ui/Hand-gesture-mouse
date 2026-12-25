@@ -120,7 +120,7 @@ tests/              pytest tests, no camera needed (169 tests)
 data/               gestures.csv (your samples), first_attempt/ (the first recording)
 models/             hand_landmarker.task, gesture_model.joblib, labels.txt, metrics.json, confusion_matrix.png
 assets/gestures/    gesture pictures (made by tools/make_gesture_icons.py)
-tools/              record_test_clip.py, reproduce_numbers.py, make_gesture_icons.py
+tools/              record_test_clip.py, reproduce_numbers.py, evaluate_new_person.py, make_gesture_icons.py
 docs/               design.md, TRAINING_GUIDE.md, gestures.png
 notebooks/          the Colab notebook
 ```
@@ -133,6 +133,19 @@ Run the tests with `python -m pytest`.
 comparison, the biggest confusions and the result of the first recording, using `data/gestures.csv` and
 `data/first_attempt/`. `models/labels.txt` lists the gesture labels in the order the model uses them. FPS and
 millisecond figures depend on the computer; the preview window of `run_controller.py` shows them.
+
+### Testing on another person
+
+The model was trained on one person's hand, so its accuracy is only known for that hand. To test a second
+person, they record their gestures with `collect_data.py` on their own copy of the project (50 samples per
+gesture are enough) and send you their `data/gestures.csv`. Then:
+
+```
+python tools/evaluate_new_person.py path/to/their/gestures.csv
+```
+
+It does not train anything. The saved model only predicts, and the script prints the accuracy, the share of each
+gesture that was recognised and the biggest confusions.
 
 ## Streamlit and the cloud
 
