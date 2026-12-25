@@ -35,6 +35,8 @@ def evaluate(model, X: np.ndarray, y: np.ndarray) -> dict:
         "skipped": int((~keep).sum()),
         "accuracy": float(accuracy_score(y, pred)),
         "f1_macro": float(f1_score(y, pred, average="macro", labels=labels, zero_division=0)),
+        # pause and neutral both leave the mouse alone, so mixing them up costs nothing
+        "accuracy_pause_as_neutral": float(np.mean(np.where(pred == "pause", "neutral", pred) == np.where(y == "pause", "neutral", y))),
         "per_gesture": {g: float(np.mean(pred[y == g] == g)) for g in labels if (y == g).any()},
         "labels": labels,
         "confusion": confusion_matrix(y, pred, labels=labels),
@@ -54,6 +56,7 @@ def main() -> None:
 
     print(f"samples: {res['n']}  (left out: {res['skipped']} left_click samples with the fingers apart)")
     print(f"accuracy: {res['accuracy'] * 100:.2f}%   macro F1: {res['f1_macro'] * 100:.2f}%")
+    print(f"accuracy if pause and neutral count as the same (both do nothing): {res['accuracy_pause_as_neutral'] * 100:.2f}%")
     print("share of each gesture recognised:")
     for g, v in res["per_gesture"].items():
         print(f"  {g:<12}{v * 100:6.1f}%")
